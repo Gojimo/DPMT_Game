@@ -142,6 +142,46 @@ html,body{overscroll-behavior-y:none}
 .hsk{font-size:12px;margin-top:5px;padding:3px 8px;border-left:4px solid;border-radius:6px;background:var(--bg);font-weight:600;line-height:1.35}
 #g9stage.zawarudo #g9c{filter:grayscale(.85) contrast(1.1) hue-rotate(180deg)}
 .amt{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+
+/* 광산 */
+body[data-g="mine"]{--acc:#d97706;--acc2:#facc15}
+.minebtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:22px;background:linear-gradient(135deg,#78350f,#b45309 55%,#f59e0b);box-shadow:0 4px 0 #5a2a07,0 12px 26px rgba(180,83,9,.3);margin-bottom:14px;color:#fff}
+.minebtn .mi{width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+.minebtn b{font-family:var(--disp);font-weight:400;font-size:22px;display:block}
+.minebtn small{font-size:13px;font-weight:600;opacity:.92}
+#mstage{position:relative;border-radius:26px;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,#5b3a1e,#2a1a10 55%,#140c07);color:#fff;padding:18px 16px 16px;box-shadow:var(--sh);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#mstage::before{content:"";position:absolute;inset:0;background:radial-gradient(3px 3px at 12% 20%,#facc15,transparent),radial-gradient(2px 2px at 80% 15%,#fde68a,transparent),radial-gradient(2px 2px at 65% 70%,#facc15,transparent),radial-gradient(3px 3px at 25% 80%,#fde68a,transparent),radial-gradient(2px 2px at 90% 55%,#facc15,transparent);opacity:.7;pointer-events:none}
+#mstage.rush{background:radial-gradient(120% 90% at 50% 110%,#a16207,#5b3a1e 55%,#2a1a10)}
+.mtop{display:flex;justify-content:space-between;align-items:center;position:relative}
+.mtop .gp{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-weight:900;font-size:14px}
+#more{font-family:var(--disp);font-size:46px;line-height:1;text-align:center;margin-top:14px;position:relative;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.molbl{text-align:center;font-size:13px;opacity:.8;font-weight:700;position:relative}
+#mrate{text-align:center;font-size:13px;opacity:.9;margin-top:4px;position:relative}
+#mrush{text-align:center;color:#fde047;font-weight:900;min-height:20px;margin-top:2px;position:relative}
+.mrockwrap{position:relative;display:flex;justify-content:center;margin:6px 0 4px}
+#mrock{width:200px;height:170px;border:0;background:none;box-shadow:none;padding:0;min-height:0;cursor:pointer;position:relative;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+#mrock svg{width:100%;height:100%}
+#mrock.hit{animation:mhit .14s ease-out}
+@keyframes mhit{0%{transform:scale(1)}40%{transform:scale(.92) rotate(-3deg)}100%{transform:scale(1)}}
+#mstage.rush #mrock{filter:drop-shadow(0 0 26px rgba(250,204,21,.85))}
+#mspark{position:absolute;top:8px;right:22%;font-size:40px;border:0;background:none;box-shadow:none;padding:0;min-height:0;animation:spk 1s ease-in-out infinite;z-index:3;cursor:pointer}
+@keyframes spk{50%{transform:scale(1.25) rotate(15deg)}}
+#mfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.mfl{position:absolute;transform:translate(-50%,-50%);font-family:var(--disp);font-size:26px;color:#fde68a;text-shadow:0 2px 0 rgba(0,0,0,.5);animation:mfl .9s ease-out forwards}
+.mfl.rush{color:#fff;font-size:32px}
+@keyframes mfl{to{transform:translate(-50%,-140%);opacity:0}}
+.mchip{position:absolute;width:9px;height:9px;border-radius:2px;background:#a8a29e;animation:mch .7s ease-out forwards}
+@keyframes mch{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+#mminers{display:flex;justify-content:center;gap:2px;font-size:24px;min-height:30px;position:relative;flex-wrap:wrap}
+#mminers span{display:inline-block;animation:mwk .6s ease-in-out infinite alternate}
+@keyframes mwk{to{transform:translateY(-4px) rotate(-8deg)}}
+#mminerTxt{text-align:center;font-size:12px;opacity:.75;position:relative}
+.mup{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}
+.mup:last-child{border:0}
+.mup .mic{width:48px;height:48px;border-radius:14px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:26px}
+.mup b{display:block;font-size:16px}.mup small{color:var(--mut);font-size:12.5px;line-height:1.35}
+.mup button{min-width:86px}
+@media (prefers-reduced-motion:reduce){#mminers span,#mspark{animation:none}}
 /* ===== 디자인 개편 ===== */
 :root{--bg:#f4f1fb;--bg2:#ece7f8;--fg:#1d1a2b;--mut:#6f6886;--card:#fff;--bd:#e5dff2;--acc:#7c4dff;--acc2:#c084fc;--bad:#ef4444;--ok:#16a34a;--sh:0 1px 2px rgba(40,20,90,.06),0 10px 28px rgba(40,20,90,.09);--disp:"Jua","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#121019;--bg2:#1c1929;--fg:#f3f0fb;--mut:#a59fbb;--card:#1f1b2e;--bd:#302a45;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35)}}
@@ -324,6 +364,7 @@ body.ingame .ptile{width:58px}body.ingame .ptile .av{width:38px;height:38px;font
   <div class="hero" id="hero"></div>
   <div class="goldpill" id="myGold"></div>
   <div class="gstrip" id="gstrip"></div>
+  <button class="minebtn" id="mineBtn"><span class="mi">⛏️</span><span><b>골드 광산</b><small>혼자 광석을 캐서 골드로 바꿔요 · 하루 최대 500G</small></span></button>
   <div class="card">
     <div class="lbl">닉네임</div>
     <input id="name" maxlength="8" placeholder="8자 이내">
@@ -335,6 +376,28 @@ body.ingame .ptile{width:58px}body.ingame .ptile .av{width:38px;height:38px;font
   </div>
   <div class="err" id="homeErr"></div>
   <p class="sub" style="text-align:center">와이파이에서 가장 잘 돼요 · LTE·5G 데이터끼리는 연결이 안 될 때가 있어요</p>
+</section>
+
+<section id="mine" class="hid">
+  <div class="top" style="margin-bottom:14px"><button class="ghost sm" id="mback">← 홈</button><div class="code" style="justify-content:center"><span style="font-size:22px;letter-spacing:0">⛏️ 골드 광산</span></div><span style="width:62px"></span></div>
+  <div id="mstage">
+    <div class="mtop"><span class="gp" id="mgold"></span><span class="gp" style="font-size:12px">화면을 켜둔 동안만 캐요</span></div>
+    <div id="more">0</div><div class="molbl">광석</div>
+    <div id="mrate"></div><div id="mrush"></div>
+    <div class="mrockwrap"><button id="mrock" aria-label="바위 캐기"><svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8a29e"/><stop offset=".5" stop-color="#78716c"/><stop offset="1" stop-color="#44403c"/></linearGradient></defs><path d="M30 130 L18 92 L44 52 L88 30 L140 38 L176 70 L184 118 L160 148 L70 154 Z" fill="url(#rk)"/><path d="M44 52 L88 30 L140 38 L120 70 L70 76 Z" fill="#d6d3d1" opacity=".35"/><path d="M70 76 L120 70 L176 70 L160 110 L96 118 Z" fill="#000" opacity=".12"/><g fill="#facc15"><path d="M62 98 l10-8 8 10-10 7z"/><path d="M118 92 l12-6 6 12-12 5z"/><path d="M98 128 l8-6 7 8-9 6z"/><path d="M148 108 l7-5 5 8-8 4z"/><path d="M84 58 l7-4 5 7-7 4z"/></g><g fill="#fff" opacity=".8"><circle cx="70" cy="94" r="2"/><circle cx="126" cy="88" r="2"/><circle cx="104" cy="126" r="1.5"/></g></svg></button>
+      <button id="mspark" class="hid" aria-label="골드 러시">✨</button>
+    </div>
+    <div id="mminers"></div><div id="mminerTxt"></div>
+    <div id="mfx"></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="lbl">💱 골드 환전</div>
+    <p class="st" id="mexi" style="text-align:left;margin:0 0 8px"></p>
+    <div class="bar" style="margin:0 0 12px"><i id="mexbar" style="background:linear-gradient(90deg,#f59e0b,#facc15)"></i></div>
+    <button id="mex" class="bigbtn"></button>
+  </div>
+  <div class="card"><div class="lbl">🔧 업그레이드</div><div id="mups"></div></div>
+  <p class="sub" id="mtotal" style="text-align:center"></p>
 </section>
 
 <section id="room" class="hid">
@@ -1154,7 +1217,7 @@ function showMyGold(){$("myGold").textContent=`💰 내 골드 ${fmt(myGold())}G
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2400)}
 function mk(tag,cls,txt,parent){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e}
 function showHome(err){try{showMyGold()}catch(e){}$("home").classList.remove("hid");$("room").classList.add("hid");$("homeErr").textContent=err||""}
-function enterRoom(){$("home").classList.add("hid");$("room").classList.remove("hid");$("lost").classList.add("hid")}
+function enterRoom(){if(MINE&&MINE.on)mineClose();$("home").classList.add("hid");$("room").classList.remove("hid");$("lost").classList.add("hid")}
 function saveName(){try{localStorage.setItem("lg_name",myName())}catch(e){}}
 function noPeer(){if(!window.Peer){showHome("연결 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.");return true}return false}
 
@@ -1753,12 +1816,13 @@ function sfx(name){
     case"trap":tn(190,.22,{type:"square",vol:.05,to:80});nz(.22,{freq:500,vol:.12});break;
     case"coin":tn(988,.08,{type:"square",vol:.05});tn(1319,.3,{at:.08,type:"square",vol:.05});break;
     case"cheer":for(let k=0;k<4;k++)nz(1.4,{at:k*.12,ft:"bandpass",freq:700+k*250,q:.5,vol:.12,atk:.3});break;
+    case"mine":tn(1700+Math.random()*300,.06,{type:"triangle",vol:.07});nz(.07,{ft:"highpass",freq:2500,vol:.06});break;
     case"hoof":nz(.045,{freq:260+Math.random()*120,vol:.09});break;
   }}catch(e){}
 }
 function sndIcon(){const b=$("sndBtn");if(b)b.textContent=SND.on?"🔊":"🔇"}
 document.addEventListener("pointerdown",()=>{if(SND.on)AC()},{passive:true});
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(b&&b.id!=="sndBtn"&&!b.disabled)sfx("tap")});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(b&&!["sndBtn","mrock","mspark"].includes(b.id)&&!b.disabled)sfx("tap")});
 function myTurnOf(g){if(!g)return false;switch(g.type){
   case"g1":case"g4":return g.phase==="play"&&g.order[g.turn]===ME;
   case"g2":return(g.phase==="hint"&&g.order[g.hints.length%g.order.length]===ME)||(g.phase==="guess"&&g.liar===ME);
@@ -2100,6 +2164,85 @@ $("g9fs").onclick=()=>{const s=$("g9stage");s.classList.toggle("fs");$("g9fs").t
 document.querySelectorAll("#g9amtbox [data-a]").forEach(b=>b.onclick=()=>{const me=V&&V.players.find(p=>p.id===ME),gold=me?me.gold:0,a=b.dataset.a;$("g9amt").value=a==="all"?gold:a==="half"?Math.floor(gold/2):Math.min(gold,Number(a))});
 $("g9ok").onclick=()=>{if(R9.pick==null){toast("말을 먼저 골라주세요");return}const amt=Number($("g9amt").value);if(!(amt>=10)){toast("10골드 이상 입력해 주세요");return}send({t:"bet",h:R9.pick,amt});$("g9amt").value=""};
 $("g9go").onclick=()=>send({t:"go"});
+
+/* ---------- 골드 광산 (화면 켜둔 동안만 채굴) ---------- */
+const MINE_RATE=20,MINE_CAP=500;
+const MUP=[
+ {k:"pick",e:"⛏️",n:"곡괭이",d:l=>`탭당 광석 ${mTap(l)}개`,c:l=>Math.round(15*Math.pow(1.55,l)),max:60},
+ {k:"miner",e:"👷",n:"광부 고용",d:l=>`광부 ${l}명 · 초당 ${(l*.6).toFixed(1)}개`,c:l=>Math.round(25*Math.pow(1.45,l)),max:60},
+ {k:"cart",e:"🛒",n:"광석 수레",d:l=>`자동 채굴 ×${(1+l*.25).toFixed(2)}`,c:l=>Math.round(250*Math.pow(2.1,l)),max:20},
+ {k:"radar",e:"📡",n:"보물 탐지기",d:l=>`골드 러시 ${Math.max(20,60-l*5)}초마다 · ${8+l}초 지속`,c:l=>Math.round(150*Math.pow(1.9,l)),max:8}];
+const mTap=l=>1+l+Math.floor(l*l/12);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+let MS=null,MINE={on:false,last:0,saveAt:0,rush:0,nextRush:0,sparkAt:0,iv:0};
+function mLoad(){try{MS=JSON.parse(localStorage.getItem("lg_mine")||"null")}catch(e){}if(!MS||typeof MS!=="object")MS={};MS={ore:0,pick:0,miner:0,cart:0,radar:0,day:"",ex:0,total:0,...MS};if(MS.day!==today()){MS.day=today();MS.ex=0}}
+function mSave(){try{localStorage.setItem("lg_mine",JSON.stringify(MS))}catch(e){}}
+const mPerSec=()=>MS.miner*.6*(1+MS.cart*.25);
+const rushEvery=()=>Math.max(20,60-MS.radar*5)*1000,rushLen=()=>(8+MS.radar)*1000;
+function mineOpen(){
+  mLoad();$("home").classList.add("hid");$("mine").classList.remove("hid");document.body.dataset.g="mine";
+  MINE.on=true;MINE.last=performance.now();MINE.nextRush=Date.now()+rushEvery();clearInterval(MINE.iv);MINE.iv=setInterval(mineTick,100);mRender(true);
+}
+function mineClose(){MINE.on=false;clearInterval(MINE.iv);mSave();$("mine").classList.add("hid");$("home").classList.remove("hid");document.body.dataset.g="";showMyGold()}
+function mineTick(){
+  const now=performance.now(),dt=Math.min(1,(now-MINE.last)/1000);MINE.last=now;
+  if(!MINE.on||document.visibilityState!=="visible")return;
+  const add=mPerSec()*dt;MS.ore+=add;MS.total+=add;
+  if(MS.day!==today()){MS.day=today();MS.ex=0}
+  const t=Date.now();
+  if(!MINE.rush&&!MINE.sparkAt&&t>MINE.nextRush){MINE.sparkAt=t}
+  if(MINE.sparkAt&&t-MINE.sparkAt>6000){MINE.sparkAt=0;MINE.nextRush=t+rushEvery()}
+  if(MINE.rush&&t>MINE.rush){MINE.rush=0;MINE.nextRush=t+rushEvery()}
+  if(t-MINE.saveAt>4000){MINE.saveAt=t;mSave()}
+  mRender(false);
+}
+function mFloat(txt,x,y,cls){const f=mk("div","mfl"+(cls?" "+cls:""),txt,$("mfx"));f.style.left=x+"px";f.style.top=y+"px";setTimeout(()=>f.remove(),900)}
+function mineTap(e){
+  const r=$("mrock").getBoundingClientRect(),st=$("mstage").getBoundingClientRect();
+  const x=(e&&e.clientX?e.clientX:r.left+r.width/2)-st.left,y=(e&&e.clientY?e.clientY:r.top+r.height/2)-st.top;
+  const v=mTap(MS.pick)*(MINE.rush?5:1);MS.ore+=v;MS.total+=v;
+  mFloat(`+${fmt(v)}`,x,y,MINE.rush?"rush":"");
+  for(let i=0;i<4;i++){const c=mk("i","mchip",null,$("mfx"));c.style.left=x+"px";c.style.top=y+"px";c.style.setProperty("--dx",(Math.random()*120-60)+"px");c.style.setProperty("--dy",(-40-Math.random()*60)+"px");setTimeout(()=>c.remove(),700)}
+  const rk=$("mrock");rk.classList.remove("hit");void rk.offsetWidth;rk.classList.add("hit");
+  sfx("mine");mRender(false);
+}
+function mineSpark(){if(!MINE.sparkAt)return;MINE.sparkAt=0;MINE.rush=Date.now()+rushLen();sfx("skill");toast(`✨ 골드 러시! ${rushLen()/1000}초 동안 탭 ×5`);mRender(true)}
+function mineBuy(k){const u=MUP.find(x=>x.k===k),l=MS[k],c=u.c(l);if(l>=u.max||MS.ore<c)return;MS.ore-=c;MS[k]=l+1;sfx("coin");mSave();mRender(true)}
+function mineExchange(maxG){
+  if(MS.day!==today()){MS.day=today();MS.ex=0}
+  const left=MINE_CAP-MS.ex,can=Math.min(left,Math.floor(MS.ore/MINE_RATE),maxG||1e9);
+  if(can<=0){toast(left<=0?"오늘 환전 한도를 다 썼어요. 내일 또 와요!":`광석 ${MINE_RATE}개부터 1G로 바꿀 수 있어요`);sfx("bad");return}
+  MS.ore-=can*MINE_RATE;MS.ex+=can;
+  try{localStorage.setItem("lg_gold",String(myGold()+can))}catch(e){}
+  mSave();sfx("coin");toast(`💰 ${fmt(can)}G 받았어요!`);mRender(true);
+}
+let mLastFull=0;
+function mRender(full){
+  if(!MS)return;
+  $("more").textContent=fmt(Math.floor(MS.ore));
+  $("mrate").textContent=`초당 ${mPerSec().toFixed(1)}개 · 탭당 ${fmt(mTap(MS.pick)*(MINE.rush?5:1))}개`;
+  $("mgold").textContent=`💰 ${fmt(myGold())}G`;
+  const t=Date.now();
+  $("mstage").classList.toggle("rush",!!MINE.rush);
+  vis("mspark",!!MINE.sparkAt);
+  $("mrush").textContent=MINE.rush?`✨ 골드 러시 ${Math.ceil((MINE.rush-t)/1000)}초`:"";
+  const now=performance.now();if(!full&&now-mLastFull<300)return;mLastFull=now;
+  const left=MINE_CAP-MS.ex,can=Math.min(left,Math.floor(MS.ore/MINE_RATE));
+  $("mexi").textContent=`광석 ${MINE_RATE}개 = 1G · 오늘 남은 환전 ${fmt(left)}G / ${MINE_CAP}G`;
+  $("mex").textContent=can>0?`💰 ${fmt(can)}G로 바꾸기`:left<=0?"오늘 한도 끝! 내일 또 와요":`광석 ${MINE_RATE}개부터 바꿀 수 있어요`;$("mex").disabled=can<=0;
+  $("mexbar").style.width=(MS.ex/MINE_CAP*100)+"%";
+  const ml=$("mminers");const want=Math.min(12,MS.miner);if(ml.childElementCount!==want){ml.textContent="";for(let i=0;i<want;i++){const m=mk("span",null,"👷",ml);m.style.animationDelay=(i*.13)+"s"}}
+  $("mminerTxt").textContent=MS.miner?`광부 ${MS.miner}명이 일하는 중${MS.miner>12?" (12명만 보여요)":""}`:"광부를 고용하면 자동으로 캐요";
+  const U=$("mups");if(U.childElementCount!==MUP.length){U.textContent="";MUP.forEach(u=>{const r=mk("div","mup",null,U);mk("div","mic",u.e,r);const tx=mk("div",null,null,r);mk("b",null,"",tx);mk("small",null,"",tx);const b=mk("button","sm","",r);b.onclick=()=>mineBuy(u.k);r.dataset.k=u.k})}
+  [...U.children].forEach(r=>{const u=MUP.find(x=>x.k===r.dataset.k),l=MS[u.k],c=u.c(l),mx=l>=u.max;r.querySelector("b").textContent=`${u.n} Lv.${l}`;r.querySelector("small").textContent=u.d(l)+(mx?"":` → 다음: ${u.d(l+1)}`);const b=r.querySelector("button");b.textContent=mx?"MAX":`🪨 ${fmt(c)}`;b.disabled=mx||MS.ore<c});
+  $("mtotal").textContent=`지금까지 캔 광석 ${fmt(Math.floor(MS.total))}개`;
+}
+$("mineBtn").onclick=mineOpen;$("mback").onclick=mineClose;
+$("mrock").addEventListener("pointerdown",e=>{e.preventDefault();if(SND.on)AC();mineTap(e)});
+$("mspark").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();mineSpark()});
+$("mex").onclick=()=>mineExchange();
+document.addEventListener("visibilitychange",()=>{if(MINE.on){MINE.last=performance.now();if(document.visibilityState!=="visible")mSave()}});
+window.addEventListener("pagehide",()=>{if(MINE.on)mSave()});
 
 /* ---------- 갈틱폰 앨범 이미지 ---------- */
 function drawStrokes(x,strokes,ox,oy,size){
